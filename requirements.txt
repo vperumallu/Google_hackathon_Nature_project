@@ -1,0 +1,12 @@
+fastapi==0.115.0
+uvicorn[standard]==0.30.0
+google-genai
+python-dotenv==1.0.1
+httpx==0.27.2
+requests==2.32.3
+openmeteo-requests==1.7.5
+requests-cache==1.2.1
+retry-requests==2.0.0
+pandas==2.2.2
+jinja2==3.1.4
+python-multipart==0.0.12

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AirSense — Hyper-Local AQI Intelligence</title>
+    
+    <!-- Google Fonts (Rule 14) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <header class="hero">
+        <h1 class="hero-brand">Air<span>Sense</span></h1>
+        <p class="hero-tagline">Your Air. Your Plan. Your Safety.</p>
+        <div class="hero-badge">
+            <span class="pulse-dot"></span>
+            ✦ Powered by Gemini 2.0 Flash
+        </div>
+    </header>
+
+    <main class="app-container">
+        
+        <!-- Tab Navigation (Rule 13) -->
+        <div class="tab-bar" role="tablist" aria-label="AirSense features">
+            <button role="tab" id="tab-citizen" aria-selected="true" aria-controls="panel-citizen">
+                🌿 Citizen
+            </button>
+            <button role="tab" id="tab-school" aria-selected="false" aria-controls="panel-school">
+                🏫 School
+            </button>
+            <button role="tab" id="tab-commute" aria-selected="false" aria-controls="panel-commute">
+                🛵 Commute
+            </button>
+        </div>
+
+        <!-- Tab 1: Citizen -->
+        <div id="panel-citizen" class="tab-panel" role="tabpanel" aria-labelledby="tab-citizen">
+            <section class="tab-intro">
+                <h2>Personal Health Report</h2>
+                <p>Get AI-powered health advice based on live AQI and your specific persona.</p>
+            </section>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="city">City Name</label>
+                    <input type="text" id="city" placeholder="e.g. hyderabad, delhi, mumbai" aria-label="City name for AQI check">
+                </div>
+                <div class="form-group">
+                    <label for="persona">Who are you?</label>
+                    <select id="persona">
+                        <option value="adult">Individual Adult</option>
+                        <option value="child">Child (Under 12)</option>
+                        <option value="elderly">Elderly (65+)</option>
+                        <option value="asthma">Person with Asthma</option>
+                        <option value="athlete">Outdoor Athlete</option>
+                    </select>
+                </div>
+            </div>
+
+            <button id="citizenBtn" class="btn-primary">🔍 Get My Air Report</button>
+            <button class="btn-demo" onclick="loadDemo('citizen')">🧪 Try Demo: Hyderabad Child</button>
+
+            <div id="citizenLoading" class="loading-container" role="status" aria-live="polite" style="display:none">
+                <span class="pulse-dot"></span>
+                <span id="citizenLoadingMsg">Fetching data...</span>
+            </div>
+            <div id="citizenError" class="error-banner"></div>
+            <section id="citizenResults" class="results-section" role="region" aria-label="AQI Results" aria-live="polite"></section>
+        </div>
+
+        <!-- Tab 2: School -->
+        <div id="panel-school" class="tab-panel" role="tabpanel" aria-labelledby="tab-school" hidden>
+            <section class="tab-intro">
+                <h2>School Safety Tool</h2>
+                <p>Verify if outdoor activities are safe and generate instant alerts for parents.</p>
+            </section>
+
+            <div class="form-group">
+                <label for="school_name">School Name</label>
+                <input type="text" id="school_name" placeholder="e.g. DPS Hyderabad">
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="city_school">City Name</label>
+                    <input type="text" id="city_school" placeholder="City">
+                </div>
+                <div class="form-group">
+                    <label for="activity">Activity Type</label>
+                    <select id="activity">
+                        <option value="recess">Recess / Playtime</option>
+                        <option value="sports_day">Sports Day / Field Events</option>
+                        <option value="nature_walk">Nature Walk / Field Trip</option>
+                        <option value="assembly">Outdoor Assembly</option>
+                        <option value="pe_class">P.E. Class</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="planned_time">Planned Time</label>
+                    <select id="planned_time">
+                        <option value="8:00 AM">8:00 AM</option>
+                        <option value="9:00 AM">9:00 AM</option>
+                        <option value="10:00 AM">10:00 AM</option>
+                        <option value="11:00 AM">11:00 AM</option>
+                        <option value="12:00 PM">12:00 PM</option>
+                        <option value="1:00 PM">1:00 PM</option>
+                        <option value="2:00 PM">2:00 PM</option>
+                        <option value="3:00 PM">3:00 PM</option>
+                        <option value="4:00 PM">4:00 PM</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="grade">Student Grade</label>
+                    <select id="grade">
+                        <option value="primary">Primary School</option>
+                        <option value="middle">Middle School</option>
+                        <option value="high">High School</option>
+                    </select>
+                </div>
+            </div>
+
+            <button id="schoolBtn" class="btn-primary">📊 Check Safety Verdict</button>
+            <button class="btn-demo" onclick="loadDemo('school')">🧪 Try Demo: Sports Day</button>
+
+            <div id="schoolLoading" class="loading-container" role="status" aria-live="polite" style="display:none">
+                <span class="pulse-dot"></span>
+                <span id="schoolLoadingMsg">Analyzing safety...</span>
+            </div>
+            <div id="schoolError" class="error-banner"></div>
+            <section id="schoolResults" class="results-section" role="region" aria-label="School Verdict" aria-live="polite"></section>
+        </div>
+
+        <!-- Tab 3: Commute -->
+        <div id="panel-commute" class="tab-panel" role="tabpanel" aria-labelledby="tab-commute" hidden>
+            <section class="tab-intro">
+                <h2>Clean Commute Planner</h2>
+                <p>Find the healthiest route and time for your journey across the city.</p>
+            </section>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="origin_city">From (Origin City)</label>
+                    <input type="text" id="origin_city" placeholder="e.g. Hyderabad">
+                </div>
+                <div class="form-group">
+                    <label for="destination_city">To (Destination City)</label>
+                    <input type="text" id="destination_city" placeholder="e.g. Delhi">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="transport_mode">Transport Mode</label>
+                    <select id="transport_mode">
+                        <option value="walking">Walking</option>
+                        <option value="cycling">Cycling</option>
+                        <option value="two_wheeler">Two-Wheeler (Open)</option>
+                        <option value="car">Car (Closed)</option>
+                        <option value="metro">Metro / Train</option>
+                        <option value="bus">Public Bus</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="departure_time">Departure Time</label>
+                    <select id="departure_time">
+                        <option value="7:00 AM">7:00 AM</option>
+                        <option value="8:00 AM">8:00 AM</option>
+                        <option value="9:00 AM">9:00 AM</option>
+                        <option value="10:00 AM">10:00 AM</option>
+                        <option value="11:00 AM">11:00 AM</option>
+                        <option value="12:00 PM">12:00 PM</option>
+                        <option value="5:00 PM">5:00 PM</option>
+                        <option value="6:00 PM">6:00 PM</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="duration_minutes">Estimated Duration (min)</label>
+                <input type="number" id="duration_minutes" value="30" min="5" max="180">
+            </div>
+
+            <button id="commuteBtn" class="btn-primary">🗺️ Plan Cleanest Route</button>
+            <button class="btn-demo" onclick="loadDemo('commute')">🧪 Try Demo: Work Commute</button>
+
+            <div id="commuteLoading" class="loading-container" role="status" aria-live="polite" style="display:none">
+                <span class="pulse-dot"></span>
+                <span id="commuteLoadingMsg">Planning route...</span>
+            </div>
+            <div id="commuteError" class="error-banner"></div>
+            <section id="commuteResults" class="results-section" role="region" aria-label="Commute Plan" aria-live="polite"></section>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>AirSense v4.0 — PromptWars Hyderabad, 2026</p>
+        <p>Data by WAQI, OpenMeteo & Google Gemini.</p>
+    </footer>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
